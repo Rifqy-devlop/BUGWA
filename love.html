@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Pacar Tercinta 💖 by RIFQY</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:url('https://i.ibb.co.com/FTNJRms/7dfc5e76eea4412fda27a739791ec645.jpg') no-repeat center center/cover;
+    overflow:hidden;
+}
+
+.overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.65);
+}
+
+.container{
+    position:relative;
+    z-index:2;
+    width:92%;
+    max-width:360px;
+    padding:25px;
+    border-radius:25px;
+    text-align:center;
+    color:white;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    box-shadow:0 0 25px blue;
+    border:solid blue 3px;
+}
+
+h1{
+    font-size:20px;
+    margin-bottom:30px;
+    line-height:1.4;
+    padding: 25px;
+}
+
+.btn-wrapper{
+    position:relative;
+    height:100px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+    position:absolute;
+}
+
+.mau{
+    left:10px;
+    background:blue;
+    color:white;
+    box-shadow:0 0 15px white;
+}
+
+.gamau{
+    right:10px;
+    background:white;
+    color:blue;
+}
+
+button:active{
+    transform:scale(0.95);
+}
+
+.hidden{
+    display:none;
+}
+
+.countdown{
+    margin-top:15px;
+    font-size:18px;
+    color:white;
+}
+
+.final-text{
+    margin-top:20px;
+    font-size:18px;
+    animation:pop 0.6s infinite alternate;
+}
+
+@keyframes pop{
+    from{transform:scale(1);}
+    to{transform:scale(1.08);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+    <h1 id="question">Maukah kamu jadi pacarku? 💖</h1>
+
+    <div class="btn-wrapper">
+        <button class="mau" onclick="terima()">Mau</button>
+        <button class="gamau" id="gamauBtn">Gamau</button>
+    </div>
+
+    <div class="countdown hidden" id="countdown"></div>
+    <div class="final-text hidden" id="finalText"></div>
+    <h1>HTML BY RIFQY</h1>
+</div>
+
+<script>
+const gamauBtn = document.getElementById("gamauBtn");
+
+function kabur(){
+    const wrapper = document.querySelector(".btn-wrapper");
+    const maxX = wrapper.clientWidth - gamauBtn.offsetWidth;
+    const maxY = wrapper.clientHeight - gamauBtn.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    gamauBtn.style.left = x + "px";
+    gamauBtn.style.top = y + "px";
+    gamauBtn.style.right = "auto";
+}
+
+gamauBtn.addEventListener("mouseover", kabur);
+gamauBtn.addEventListener("touchstart", kabur);
+
+function terima(){
+    document.getElementById("question").innerHTML = "Yeyy 😍 sekarang kita pacaran!";
+    document.querySelector(".btn-wrapper").classList.add("hidden");
+
+    let count = 5;
+    const countdownEl = document.getElementById("countdown");
+    countdownEl.classList.remove("hidden");
+    countdownEl.innerHTML = "Kita putus dalam " + count + " detik 💔";
+
+    const interval = setInterval(()=>{
+        count--;
+        countdownEl.innerHTML = "Kita putus dalam " + count + " detik 💔";
+
+        if(count === 0){
+            clearInterval(interval);
+            countdownEl.classList.add("hidden");
+            const finalText = document.getElementById("finalText");
+            finalText.classList.remove("hidden");
+            finalText.innerHTML = "Wleee 😝 tapi boong! Kita tetap pacaran selamanya 💕";
+        }
+    },1000);
+}
+</script>
+
+</body>
+</html>
